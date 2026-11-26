@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   protected readonly appPages = [
-    { title: 'Inicio', url: 'inicio', icon: 'home-outline' },
+    { title: 'Jona', url: 'inicio', icon: 'home-outline' },
     { title: 'Servicios', url: 'servicios', icon: 'storefront-outline' },
     { title: 'Detalles', url: 'detalles', icon: 'information-circle-outline' },
     { title: 'Editar', url: 'editar', icon: 'create-outline' },
