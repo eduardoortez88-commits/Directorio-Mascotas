@@ -10,7 +10,7 @@ import { RegistrarServiciosPage } from './registrar-servicios.page';
 
 @NgModule({
   imports: [
-    CommonModule,
+    CommonModule, 
     FormsModule,
     IonicModule,
     RegistrarServiciosPageRoutingModule

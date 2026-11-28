@@ -13,5 +13,5 @@ describe('MapaPage', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
-  });
+  }); 
 });

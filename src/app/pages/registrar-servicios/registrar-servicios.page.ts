@@ -24,7 +24,7 @@ export class RegistrarServiciosPage implements OnInit {
   telefono: string = '';
   horario: string = '';
   recomendado: boolean = false;
-
+ 
   // Variables de GPS
   latitud: number | null = null;
   longitud: number | null = null;

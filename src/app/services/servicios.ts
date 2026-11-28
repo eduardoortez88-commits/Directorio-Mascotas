@@ -49,7 +49,7 @@ export class ServiciosService {
 
   eliminarTodosLosServicios(): void {
     localStorage.removeItem(this.clave);
-  }
+  } 
 
 }
 

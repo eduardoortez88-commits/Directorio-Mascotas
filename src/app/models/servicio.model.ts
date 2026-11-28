@@ -13,4 +13,4 @@ export interface Servicio {
   fotografias: string[];     // Todas las fotos del establecimiento
   recomendado: boolean;
   fecha: string;             // Fecha de registro (ISO)
-}
+} 

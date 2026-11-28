@@ -149,7 +149,7 @@ export class MapaPage implements OnInit, OnDestroy {
     } else if (puntos.length > 1) {
       this.mapa.fitBounds(L.latLngBounds(puntos), { padding: [40, 40], animate: false });
     }
-
+ 
     // Respaldo: recalcular de nuevo cuando termine la animacion de la pagina
     setTimeout(() => this.mapa?.invalidateSize({ animate: false }), 300);
   }
