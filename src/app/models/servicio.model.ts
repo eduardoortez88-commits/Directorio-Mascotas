@@ -9,7 +9,8 @@ export interface Servicio {
   latitud: number;
   longitud: number;
   precision: number | null;
-  foto: string;
+  foto: string;              // Foto principal (la primera), la usan las tarjetas del listado
+  fotografias: string[];     // Todas las fotos del establecimiento
   recomendado: boolean;
-  fecha: string;
+  fecha: string;             // Fecha de registro (ISO)
 }

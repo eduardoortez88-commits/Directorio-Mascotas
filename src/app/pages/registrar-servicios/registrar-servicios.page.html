@@ -15,52 +15,97 @@
   </section>
 
   <section class="formulario-seccion">
+
+    <!-- ================================= -->
+    <!-- INFORMACION GENERAL -->
+    <!-- ================================= -->
     <div class="seccion-titulo">
       <span class="numero-seccion">01</span>
       <div><h2>Información general</h2><p>Cuéntanos sobre tu establecimiento.</p></div>
     </div>
 
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label position="floating">Nombre del servicio</ion-label>
-      <ion-input type="text" [(ngModel)]="nombre" placeholder="Ej. Veterinaria Huellitas"></ion-input>
-    </ion-item>
+    <ion-input
+      class="campo-formulario"
+      label="Nombre del establecimiento"
+      labelPlacement="stacked"
+      fill="outline"
+      type="text"
+      [(ngModel)]="nombre"
+      placeholder="Ej. Veterinaria Huellitas">
+    </ion-input>
 
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label position="floating">Categoría</ion-label>
-      <ion-select interface="popover" [(ngModel)]="categoria" placeholder="Selecciona una categoría">
-        <ion-select-option value="Veterinaria">Veterinaria</ion-select-option>
-        <ion-select-option value="Estética y peluquería">Estética y peluquería</ion-select-option>
-        <ion-select-option value="Tienda de mascotas">Tienda de mascotas</ion-select-option>
-        <ion-select-option value="Alojamiento y guardería">Alojamiento y guardería</ion-select-option>
-        <ion-select-option value="Adiestramiento">Adiestramiento</ion-select-option>
-        <ion-select-option value="Refugio animal">Refugio animal</ion-select-option>
-        <ion-select-option value="Otro servicio">Otro servicio</ion-select-option>
-      </ion-select>
-    </ion-item>
+    <ion-select
+      class="campo-formulario"
+      label="Categoría"
+      labelPlacement="stacked"
+      fill="outline"
+      interface="popover"
+      [(ngModel)]="categoria"
+      placeholder="Selecciona una categoría">
+      <ion-select-option value="Veterinaria">Veterinaria</ion-select-option>
+      <ion-select-option value="Estética y peluquería">Estética y peluquería</ion-select-option>
+      <ion-select-option value="Tienda de mascotas">Tienda de mascotas</ion-select-option>
+      <ion-select-option value="Alojamiento y guardería">Alojamiento y guardería</ion-select-option>
+      <ion-select-option value="Adiestramiento">Adiestramiento</ion-select-option>
+      <ion-select-option value="Refugio animal">Refugio animal</ion-select-option>
+      <ion-select-option value="Otro servicio">Otro servicio</ion-select-option>
+    </ion-select>
 
-    <ion-item class="campo-formulario campo-descripcion" lines="none">
-      <ion-label position="floating">Descripción</ion-label>
-      <ion-textarea rows="4" [(ngModel)]="descripcion" placeholder="Describe brevemente los servicios que ofreces..."></ion-textarea>
-    </ion-item>
+    <ion-textarea
+      class="campo-formulario"
+      label="Descripción de los servicios"
+      labelPlacement="stacked"
+      fill="outline"
+      rows="4"
+      [(ngModel)]="descripcion"
+      placeholder="Describe brevemente los servicios que ofreces...">
+    </ion-textarea>
 
+    <div class="campo-toggle">
+      <ion-toggle [(ngModel)]="recomendado">Lugar recomendado</ion-toggle>
+    </div>
+
+    <!-- ================================= -->
+    <!-- UBICACION Y CONTACTO -->
+    <!-- ================================= -->
     <div class="seccion-titulo datos-contacto">
       <span class="numero-seccion">02</span>
       <div><h2>Ubicación y contacto</h2><p>¿Dónde pueden encontrarte?</p></div>
     </div>
 
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label position="floating">Dirección</ion-label>
-      <ion-input type="text" [(ngModel)]="direccion" placeholder="Colonia, barrio o referencia"></ion-input>
-    </ion-item>
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label position="floating">Número de teléfono</ion-label>
-      <ion-input type="tel" [(ngModel)]="telefono" placeholder="Ej. 9999-9999"></ion-input>
-    </ion-item>
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label position="floating">Horario de atención</ion-label>
-      <ion-input type="text" [(ngModel)]="horario" placeholder="Ej. Lunes a sábado, 8:00 a.m. - 5:00 p.m."></ion-input>
-    </ion-item>
+    <ion-input
+      class="campo-formulario"
+      label="Dirección"
+      labelPlacement="stacked"
+      fill="outline"
+      type="text"
+      [(ngModel)]="direccion"
+      placeholder="Colonia, barrio o referencia">
+    </ion-input>
 
+    <ion-input
+      class="campo-formulario"
+      label="Número de teléfono"
+      labelPlacement="stacked"
+      fill="outline"
+      type="tel"
+      [(ngModel)]="telefono"
+      placeholder="Ej. 9999-9999">
+    </ion-input>
+
+    <ion-input
+      class="campo-formulario"
+      label="Horario de atención"
+      labelPlacement="stacked"
+      fill="outline"
+      type="text"
+      [(ngModel)]="horario"
+      placeholder="Ej. Lunes a sábado, 8:00 a.m. - 5:00 p.m.">
+    </ion-input>
+
+    <!-- ================================= -->
+    <!-- GEOLOCALIZACION -->
+    <!-- ================================= -->
     <div class="seccion-titulo datos-contacto">
       <span class="numero-seccion">03</span>
       <div><h2>Coordenadas del establecimiento</h2><p>Obtén la ubicación GPS desde el dispositivo.</p></div>
@@ -71,41 +116,82 @@
       Obtener coordenadas
     </ion-button>
 
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label position="floating">Latitud</ion-label>
-      <ion-input type="number" [value]="latitud" readonly="true" placeholder="Presiona Obtener coordenadas"></ion-input>
-    </ion-item>
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label position="floating">Longitud</ion-label>
-      <ion-input type="number" [value]="longitud" readonly="true" placeholder="Presiona Obtener coordenadas"></ion-input>
-    </ion-item>
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label position="floating">Precisión (metros)</ion-label>
-      <ion-input type="number" [value]="precision" readonly="true" placeholder="Precisión del GPS"></ion-input>
-    </ion-item>
+    <ion-input
+      class="campo-formulario"
+      label="Latitud"
+      labelPlacement="stacked"
+      fill="outline"
+      [value]="latitud"
+      readonly="true"
+      placeholder="Presiona Obtener coordenadas">
+    </ion-input>
 
+    <ion-input
+      class="campo-formulario"
+      label="Longitud"
+      labelPlacement="stacked"
+      fill="outline"
+      [value]="longitud"
+      readonly="true"
+      placeholder="Presiona Obtener coordenadas">
+    </ion-input>
+
+    <ion-input
+      class="campo-formulario"
+      label="Precisión aproximada en metros"
+      labelPlacement="stacked"
+      fill="outline"
+      [value]="precision"
+      readonly="true"
+      placeholder="Precisión del GPS">
+    </ion-input>
+
+    <!-- ================================= -->
+    <!-- CAMARA -->
+    <!-- ================================= -->
     <div class="seccion-titulo foto-titulo">
       <span class="numero-seccion">04</span>
-      <div><h2>Fotografía y otros datos</h2></div>
-    </div>
-    <div class="foto-placeholder">
-      <ion-icon name="image-outline"></ion-icon>
-      <h3>Fotografía del establecimiento</h3>
-      <p>La captura o selección de imágenes se habilitará cuando trabajemos esa función.</p>
+      <div><h2>Fotografías</h2><p>Máximo {{ maxFotos }} fotografías del establecimiento.</p></div>
     </div>
 
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label position="floating">Fecha de registro</ion-label>
-      <ion-input type="date" [(ngModel)]="fecha"></ion-input>
-    </ion-item>
-    <ion-item class="campo-formulario" lines="none">
-      <ion-label>Recomendado</ion-label>
-      <ion-toggle slot="end" [(ngModel)]="recomendado"></ion-toggle>
-    </ion-item>
+    <!-- Sin fotos -->
+    <div class="foto-placeholder" *ngIf="fotografias.length === 0">
+      <ion-icon name="camera-outline"></ion-icon>
+      <h3>No se ha tomado ninguna fotografía</h3>
+      <p>Usa el botón de abajo para abrir la cámara.</p>
+    </div>
 
-    <ion-button expand="block" class="boton-registrar">
+    <!-- Fotos tomadas -->
+    <div class="fotos-grid" *ngIf="fotografias.length > 0">
+      <div class="foto-item" *ngFor="let foto of fotografias; let i = index">
+        <img [src]="foto" alt="Fotografía del establecimiento" />
+        <ion-button class="boton-quitar-foto" size="small" color="danger" (click)="quitarFoto(i)">
+          <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      class="boton-ubicacion"
+      [disabled]="fotografias.length >= maxFotos"
+      (click)="tomarFoto()">
+      <ion-icon slot="start" name="camera-outline"></ion-icon>
+      Tomar fotografía
+    </ion-button>
+
+    <!-- ================================= -->
+    <!-- GUARDAR -->
+    <!-- ================================= -->
+    <ion-button expand="block" class="boton-registrar" (click)="guardarServicio()">
       <ion-icon slot="start" name="paw-outline"></ion-icon>
       Registrar servicio
+    </ion-button>
+
+    <ion-button expand="block" fill="clear" color="medium" class="boton-limpiar" (click)="limpiarFormulario()">
+      <ion-icon slot="start" name="refresh-outline"></ion-icon>
+      Limpiar
     </ion-button>
   </section>
 </ion-content>

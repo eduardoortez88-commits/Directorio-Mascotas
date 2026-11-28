@@ -4,13 +4,39 @@
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
     <ion-title>Mapa</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="verTodos()">
+        <ion-icon slot="icon-only" name="scan-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="mapa-content">
-  <ion-card>
+<ion-content [fullscreen]="true" [scrollY]="false" class="mapa-content">
+
+  <!-- Mapa -->
+  <div id="mapa-servicios" class="mapa"></div>
+
+  <!-- Contador de establecimientos -->
+  <div class="mapa-contador">
+    <ion-icon name="paw"></ion-icon>
+    {{ servicios.length }} establecimientos
+  </div>
+
+  <!-- Si no hay registros -->
+  <ion-card class="mapa-vacio" *ngIf="servicios.length === 0">
     <ion-card-content>
-      Mapa para visualizar veterinarias, refugios y tiendas de mascotas.
+      <h3>Aún no hay establecimientos</h3>
+      <p>Los negocios que registres aparecerán aquí.</p>
+      <ion-button size="small" routerLink="/registrar-servicios">Registrar servicio</ion-button>
     </ion-card-content>
   </ion-card>
+
+  <!-- Boton de mi ubicacion -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button class="fab-ubicacion" (click)="miUbicacion()">
+      <ion-icon name="locate-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
 </ion-content>

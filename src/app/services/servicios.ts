@@ -5,11 +5,12 @@ import { Servicio } from '../models/servicio.model';
   providedIn: 'root'
 })
 export class ServiciosService {
-   
+
   private clave = 'servicios-mascotas';
 
   constructor() { }
 
+  // Obtener todos los establecimientos
   obtenerServicios(): Servicio[] {
     const datos = localStorage.getItem(this.clave);
 
@@ -19,12 +20,27 @@ export class ServiciosService {
     return [];
   }
 
+  // Obtener un establecimiento por su identificador
+  obtenerServicioPorId(id: number): Servicio | undefined {
+    return this.obtenerServicios().find(servicio => servicio.id === id);
+  }
+
+  // Registrar un nuevo establecimiento
   guardarServicio(servicio: Servicio): void {
     const servicios = this.obtenerServicios();
     servicios.push(servicio);
     localStorage.setItem(this.clave, JSON.stringify(servicios));
   }
 
+  // Actualizar un establecimiento existente
+  actualizarServicio(servicioActualizado: Servicio): void {
+    const servicios = this.obtenerServicios().map(servicio =>
+      servicio.id === servicioActualizado.id ? servicioActualizado : servicio
+    );
+    localStorage.setItem(this.clave, JSON.stringify(servicios));
+  }
+
+  // Eliminar un establecimiento
   eliminarServicio(id: number): void {
     let servicios = this.obtenerServicios();
     servicios = servicios.filter(servicio => servicio.id !== id);
@@ -38,4 +54,3 @@ export class ServiciosService {
 }
 
 export { ServiciosService as Servicios };
-

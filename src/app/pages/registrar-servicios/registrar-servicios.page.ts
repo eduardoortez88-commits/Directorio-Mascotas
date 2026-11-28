@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { AlertController, LoadingController, ToastController } from '@ionic/angular/lazy';
 
 import { Geolocation } from '@capacitor/geolocation';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 
 import { Servicio } from '../../models/servicio.model';
 import { Servicios } from '../../services/servicios';
@@ -13,8 +14,9 @@ import { Servicios } from '../../services/servicios';
   styleUrls: ['./registrar-servicios.page.scss'],
   standalone: false,
 })
-export class RegistrarServiciosPage {
+export class RegistrarServiciosPage implements OnInit {
 
+  // Variables del Formulario
   nombre: string = '';
   categoria: string = '';
   descripcion: string = '';
@@ -22,13 +24,15 @@ export class RegistrarServiciosPage {
   telefono: string = '';
   horario: string = '';
   recomendado: boolean = false;
-  fecha: string = new Date().toISOString().split('T')[0];
 
+  // Variables de GPS
   latitud: number | null = null;
   longitud: number | null = null;
   precision: number | null = null;
 
-  foto: string | null = null;
+  // Variables de Fotos
+  fotografias: string[] = [];
+  maxFotos: number = 3;
 
   constructor(
     private router: Router,
@@ -41,29 +45,40 @@ export class RegistrarServiciosPage {
   ngOnInit() {
   }
 
+  // Cada vez que entramos a la pagina el formulario inicia limpio
+  ionViewWillEnter() {
+    this.limpiarFormulario();
+  }
+
+  // Obtener Ubicacion
   async obtenerUbicacion() {
     const loading = await this.loadingController.create({ message: 'Obteniendo ubicación...' });
     await loading.present();
 
     try {
+      // Revisar los permisos
       let permisos = await Geolocation.checkPermissions();
 
+      // Si no tiene permiso lo solicitamos
       if (permisos.location !== 'granted') {
         permisos = await Geolocation.requestPermissions();
       }
 
+      // Validamos nuevamente
       if (permisos.location !== 'granted' && permisos.coarseLocation !== 'granted') {
         await loading.dismiss();
         await this.mostrarAlerta('Permiso requerido', 'Debes permitir el acceso a la ubicación para obtener las coordenadas.');
         return;
       }
 
+      // Obtener coordenadas
       const posicion = await Geolocation.getCurrentPosition({
         enableHighAccuracy: true,
         timeout: 15000,
         maximumAge: 0
       });
 
+      // Asignamos los valores
       this.latitud = posicion.coords.latitude;
       this.longitud = posicion.coords.longitude;
       this.precision = posicion.coords.accuracy;
@@ -79,12 +94,131 @@ export class RegistrarServiciosPage {
     }
   }
 
+  // Tomar Fotografia
+  async tomarFoto() {
+    if (this.fotografias.length >= this.maxFotos) {
+      await this.mostrarToast('Solo puedes agregar hasta ' + this.maxFotos + ' fotografías.', 'warning');
+      return;
+    }
 
-  //Funcion Toast
+    try {
+      const imagen = await Camera.getPhoto({
+        quality: 60,
+        width: 800,
+        height: 800,
+        correctOrientation: true,
+        saveToGallery: false,
+        resultType: CameraResultType.DataUrl,
+        source: CameraSource.Camera
+      });
+
+      // Con DataUrl la imagen ya viene lista para guardarse y mostrarse
+      if (imagen.dataUrl) {
+        this.fotografias.push(imagen.dataUrl);
+        await this.mostrarToast('Fotografía tomada correctamente.', 'success');
+      }
+
+    } catch (error) {
+      console.error(error);
+      await this.mostrarToast('No se tomó la fotografía.', 'warning');
+    }
+  }
+
+  // Quitar una fotografia
+  quitarFoto(indice: number) {
+    this.fotografias.splice(indice, 1);
+  }
+
+  // Validar campos obligatorios
+  // Devuelve el mensaje del primer error o una cadena vacia si todo esta bien
+  validarFormulario(): string {
+    if (this.nombre.trim() === '') {
+      return 'Ingresa el nombre del establecimiento.';
+    }
+    if (this.categoria === '') {
+      return 'Selecciona la categoría del negocio.';
+    }
+    if (this.descripcion.trim() === '') {
+      return 'Describe los servicios que ofreces.';
+    }
+    if (this.direccion.trim() === '') {
+      return 'Ingresa la dirección del establecimiento.';
+    }
+    if (this.telefono.replace(/\D/g, '').length < 8) {
+      return 'Ingresa un número de teléfono válido (mínimo 8 dígitos).';
+    }
+    if (this.horario.trim() === '') {
+      return 'Ingresa el horario de atención.';
+    }
+    if (this.latitud === null || this.longitud === null) {
+      return 'Presiona "Obtener coordenadas" para registrar la ubicación GPS.';
+    }
+    if (this.fotografias.length === 0) {
+      return 'Toma al menos una fotografía del establecimiento.';
+    }
+    return '';
+  }
+
+  // Guardar el establecimiento
+  async guardarServicio() {
+    const error = this.validarFormulario();
+
+    if (error !== '') {
+      await this.mostrarAlerta('Datos incompletos', error);
+      return;
+    }
+
+    const servicio: Servicio = {
+      id: Date.now(),
+      nombre: this.nombre.trim(),
+      categoria: this.categoria,
+      descripcion: this.descripcion.trim(),
+      direccion: this.direccion.trim(),
+      telefono: this.telefono.trim(),
+      horario: this.horario.trim(),
+      latitud: this.latitud as number,
+      longitud: this.longitud as number,
+      precision: this.precision,
+      foto: this.fotografias[0],
+      fotografias: this.fotografias,
+      recomendado: this.recomendado,
+      fecha: new Date().toISOString()
+    };
+
+    try {
+      this.serviciosService.guardarServicio(servicio);
+    } catch (error) {
+      // Normalmente ocurre si se llena el almacenamiento local
+      console.error(error);
+      await this.mostrarAlerta('Error al guardar', 'No se pudo guardar el establecimiento. Es posible que el almacenamiento del dispositivo esté lleno.');
+      return;
+    }
+
+    await this.mostrarToast('Establecimiento registrado correctamente.', 'success');
+    this.limpiarFormulario();
+    this.router.navigate(['/servicios']);
+  }
+
+  // Limpiar el formulario
+  limpiarFormulario() {
+    this.nombre = '';
+    this.categoria = '';
+    this.descripcion = '';
+    this.direccion = '';
+    this.telefono = '';
+    this.horario = '';
+    this.recomendado = false;
+    this.latitud = null;
+    this.longitud = null;
+    this.precision = null;
+    this.fotografias = [];
+  }
+
+  // Funcion Toast
   async mostrarToast(
     message: string,
     color: string
-  ){
+  ) {
     const toast = await this.toastController.create({
       message: message,
       duration: 5000,
@@ -93,14 +227,13 @@ export class RegistrarServiciosPage {
     await toast.present();
   }
 
-  //Funcion Alert
+  // Funcion Alert
   async mostrarAlerta(
     titulo: string,
     mensaje: string
-  ){
-    const alert = await this.alertController.create({header: titulo, message: mensaje, buttons:['Aceptar']});
+  ) {
+    const alert = await this.alertController.create({ header: titulo, message: mensaje, buttons: ['Aceptar'] });
     await alert.present();
   }
-
 
 }
