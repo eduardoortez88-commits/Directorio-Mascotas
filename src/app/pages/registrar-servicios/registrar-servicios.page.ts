@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController, LoadingController, ToastController } from '@ionic/angular/lazy';
+import { ChangeDetectorRef } from '@angular/core';
 
 import { Geolocation } from '@capacitor/geolocation';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
@@ -40,6 +41,7 @@ export class RegistrarServiciosPage implements OnInit {
     private alertController: AlertController,
     private toastController: ToastController,
     private loadingController: LoadingController
+    , private changeDetectorRef: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
@@ -83,6 +85,8 @@ export class RegistrarServiciosPage implements OnInit {
       this.longitud = posicion.coords.longitude;
       this.precision = posicion.coords.accuracy;
 
+      this.changeDetectorRef.markForCheck();
+
       await loading.dismiss();
       await this.mostrarToast('Ubicación obtenida correctamente.', 'success');
     } catch (error) {
@@ -114,7 +118,8 @@ export class RegistrarServiciosPage implements OnInit {
 
       // Con DataUrl la imagen ya viene lista para guardarse y mostrarse
       if (imagen.dataUrl) {
-        this.fotografias.push(imagen.dataUrl);
+        this.fotografias = [...this.fotografias, imagen.dataUrl];
+        this.changeDetectorRef.markForCheck();
         await this.mostrarToast('Fotografía tomada correctamente.', 'success');
       }
 
@@ -127,6 +132,7 @@ export class RegistrarServiciosPage implements OnInit {
   // Quitar una fotografia
   quitarFoto(indice: number) {
     this.fotografias.splice(indice, 1);
+    this.changeDetectorRef.markForCheck(); // Forzar la actualización de la vista
   }
 
   // Validar campos obligatorios

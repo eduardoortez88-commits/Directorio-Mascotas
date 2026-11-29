@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AlertController, LoadingController, ToastController } from '@ionic/angular/lazy';
+import { ChangeDetectorRef } from '@angular/core';
 
 import { Geolocation } from '@capacitor/geolocation';
 import * as L from 'leaflet';
@@ -42,7 +43,8 @@ export class MapaPage implements OnInit, OnDestroy {
     private serviciosService: Servicios,
     private alertController: AlertController,
     private toastController: ToastController,
-    private loadingController: LoadingController
+    private loadingController: LoadingController,
+    private changeDetectorRef: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
@@ -55,6 +57,7 @@ export class MapaPage implements OnInit, OnDestroy {
 
     this.crearMapa();
     this.cargarServicios();
+    this.changeDetectorRef.markForCheck(); // Forzar la actualización de la vista
   }
 
   ngOnDestroy() {
