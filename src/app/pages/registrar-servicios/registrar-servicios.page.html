@@ -93,15 +93,61 @@
       placeholder="Ej. 9999-9999">
     </ion-input>
 
-    <ion-input
-      class="campo-formulario"
-      label="Horario de atención"
-      labelPlacement="stacked"
-      fill="outline"
-      type="text"
-      [(ngModel)]="horario"
-      placeholder="Ej. Lunes a sábado, 8:00 a.m. - 5:00 p.m.">
-    </ion-input>
+    <div class="bloque-horario">
+      <ion-select
+        class="campo-formulario"
+        label="Días de atención"
+        labelPlacement="stacked"
+        fill="outline"
+        interface="popover"
+        [(ngModel)]="diasHorario"
+        (ionChange)="actualizarHorario()">
+        <ion-select-option value="Lunes a sábado">Lunes a sábado</ion-select-option>
+        <ion-select-option value="Lunes a viernes">Lunes a viernes</ion-select-option>
+        <ion-select-option value="Todos los días">Todos los días</ion-select-option>
+        <ion-select-option value="Fines de semana">Fines de semana</ion-select-option>
+        <ion-select-option value="24 horas">24 horas</ion-select-option>
+        <ion-select-option value="Personalizado">Personalizado</ion-select-option>
+      </ion-select>
+
+      <div class="horas-grid" *ngIf="diasHorario !== '24 horas' && diasHorario !== 'Personalizado'">
+        <ion-input
+          class="campo-formulario"
+          label="Abre"
+          labelPlacement="stacked"
+          fill="outline"
+          type="time"
+          [(ngModel)]="horaApertura"
+          (ionChange)="actualizarHorario()">
+        </ion-input>
+
+        <ion-input
+          class="campo-formulario"
+          label="Cierra"
+          labelPlacement="stacked"
+          fill="outline"
+          type="time"
+          [(ngModel)]="horaCierre"
+          (ionChange)="actualizarHorario()">
+        </ion-input>
+      </div>
+
+      <ion-input
+        *ngIf="diasHorario === 'Personalizado'"
+        class="campo-formulario"
+        label="Horario personalizado"
+        labelPlacement="stacked"
+        fill="outline"
+        type="text"
+        [(ngModel)]="horarioPersonalizado"
+        (ionInput)="actualizarHorario()"
+        placeholder="Ej. Lunes a viernes, 8:00 a.m. - 12:00 m. y 2:00 - 6:00 p.m.">
+      </ion-input>
+
+      <p class="vista-previa-horario" *ngIf="horario">
+        Horario generado: <strong>{{ horario }}</strong>
+      </p>
+    </div>
 
     <!-- ================================= -->
     <!-- GEOLOCALIZACION -->

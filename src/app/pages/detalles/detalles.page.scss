@@ -21,3 +21,179 @@ ion-title {
 .detalles-content {
   --background: var(--crema);
 }
+
+.detalle-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 17px 28px;
+}
+
+.foto-principal {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e7efe8;
+  box-shadow: 0 6px 18px rgba(24, 59, 45, 0.08);
+  margin-bottom: 14px;
+}
+
+.foto-principal ion-img,
+.foto-principal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.badge-categoria {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(24, 59, 45, 0.88);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.badge-recomendado {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.info-card {
+  margin: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(24, 59, 45, 0.06);
+}
+
+ion-card-title {
+  color: var(--verde-oscuro);
+  font-weight: 900;
+  font-size: 20px;
+}
+
+ion-card-subtitle {
+  color: var(--verde);
+  font-weight: 700;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.descripcion {
+  color: var(--verde-oscuro);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.datos-lista {
+  padding: 0;
+  background: transparent;
+}
+
+.datos-lista ion-item {
+  --background: var(--crema);
+  --border-radius: 12px;
+  --padding-start: 10px;
+  --inner-padding-end: 10px;
+  margin-bottom: 8px;
+}
+
+.datos-lista ion-icon {
+  color: var(--verde);
+  font-size: 19px;
+}
+
+.datos-lista h3 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--texto-suave);
+  margin: 0 0 2px;
+}
+
+.datos-lista p {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--verde-oscuro);
+  margin: 0;
+  white-space: normal;
+}
+
+.galeria {
+  margin-top: 14px;
+}
+
+.galeria h3 {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--verde-oscuro);
+  margin: 0 0 8px;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.galeria-grid ion-img,
+.galeria-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.acciones ion-button {
+  --border-radius: 12px;
+  height: 44px;
+  font-weight: 700;
+  text-transform: none;
+  margin: 0;
+}
+
+.estado-vacio {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--verde-oscuro);
+}
+
+.estado-vacio ion-icon {
+  font-size: 42px;
+  color: var(--texto-suave);
+}
+
+.estado-vacio h3 {
+  margin: 10px 0 6px;
+  font-weight: 800;
+}
+
+.estado-vacio p {
+  margin: 0 0 16px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}

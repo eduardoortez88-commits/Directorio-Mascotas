@@ -205,6 +205,43 @@ export class RegistrarServiciosPage implements OnInit {
     this.router.navigate(['/servicios']);
   }
 
+  // Variables auxiliares para armar el horario fácilmente
+  diasHorario: string = 'Lunes a sábado';
+  horaApertura: string = '08:00';
+  horaCierre: string = '17:00';
+  horarioPersonalizado: string = '';
+
+  // Construye el texto final de `this.horario` a partir de días y horas
+  actualizarHorario() {
+    if (this.diasHorario === '24 horas') {
+      this.horario = '24 horas';
+      return;
+    }
+
+    if (this.diasHorario === 'Personalizado') {
+      this.horario = this.horarioPersonalizado.trim();
+      return;
+    }
+
+    const aperturaTexto = this.formatearHora12(this.horaApertura);
+    const cierreTexto = this.formatearHora12(this.horaCierre);
+    this.horario = `${this.diasHorario}, ${aperturaTexto} - ${cierreTexto}`;
+  }
+
+  private formatearHora12(hora24: string): string {
+    if (!hora24) return '';
+    const [hStr, mStr] = hora24.split(':');
+    let horas = Number(hStr);
+    const minutos = mStr ?? '00';
+    if (Number.isNaN(horas)) return hora24;
+
+    const periodo = horas >= 12 ? 'p.m.' : 'a.m.';
+    horas = horas % 12;
+    if (horas === 0) horas = 12;
+
+    return `${horas}:${minutos} ${periodo}`;
+  }
+
   // Limpiar el formulario
   limpiarFormulario() {
     this.nombre = '';
@@ -212,7 +249,11 @@ export class RegistrarServiciosPage implements OnInit {
     this.descripcion = '';
     this.direccion = '';
     this.telefono = '';
-    this.horario = '';
+    this.diasHorario = 'Lunes a sábado';
+    this.horaApertura = '08:00';
+    this.horaCierre = '17:00';
+    this.horarioPersonalizado = '';
+    this.actualizarHorario();
     this.recomendado = false;
     this.latitud = null;
     this.longitud = null;

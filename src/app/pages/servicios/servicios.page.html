@@ -36,7 +36,11 @@
   </section>
 
   <section class="services-list">
-    <ion-card class="service-card" *ngFor="let servicio of serviciosFiltrados" [routerLink]="['/detalles']">
+    <ion-card
+  class="service-card"
+  *ngFor="let servicio of serviciosFiltrados"
+  [routerLink]="['/detalles']"
+  [queryParams]="{ id: servicio.id }">">
       <div class="photo-wrap">
         <ion-img [src]="servicio.foto" [alt]="servicio.nombre"></ion-img>
         <span class="category-tag">{{ servicio.categoria }}</span>
