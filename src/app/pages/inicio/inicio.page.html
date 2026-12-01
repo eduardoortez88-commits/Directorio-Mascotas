@@ -63,21 +63,26 @@
   </div>
 
   <ion-card class="destacado-card" *ngFor="let servicio of destacados" [routerLink]="['/detalles']">
-    <ion-thumbnail class="foto-destacado">
-      <ion-img [src]="servicio.foto"></ion-img>
-    </ion-thumbnail>
-    <ion-card-content>
-      <p class="categoria-destacada">{{ servicio.categoria }}</p>
-      <h3>{{ servicio.nombre }}</h3>
-      <p class="direccion-destacada">
-        <ion-icon name="location-outline"></ion-icon>
-        {{ servicio.direccion }}
-      </p>
-      <p class="telefono-destacado">
-        <ion-icon name="call-outline"></ion-icon>
-        {{ servicio.telefono }}
-      </p>
-    </ion-card-content>
+    <div class="destacado-contenedor">
+      <ion-thumbnail class="foto-destacado">
+        <ion-img [src]="servicio.foto" [alt]="servicio.nombre"></ion-img>
+      </ion-thumbnail>
+
+      <div class="info-destacado">
+        <p class="categoria-destacada">{{ servicio.categoria }}</p>
+        <h3>{{ servicio.nombre }}</h3>
+        <p class="direccion-destacada">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>{{ servicio.direccion }}</span>
+        </p>
+        <p class="telefono-destacado">
+          <ion-icon name="call-outline"></ion-icon>
+          <span>{{ servicio.telefono }}</span>
+        </p>
+      </div>
+
+      <ion-icon name="chevron-forward-outline" class="flecha-destacado"></ion-icon>
+    </div>
   </ion-card>
 
   <ion-button expand="block" fill="outline" routerLink="/servicios" class="boton-ver-todos">

@@ -147,22 +147,31 @@ ion-title {
 
 .destacados-titulo {
   margin-top: 20px;
+  margin-bottom: 10px;
 }
 
 .destacado-card {
-  display: flex;
-  align-items: center;
   margin: 0 0 12px;
-  padding: 10px;
   border-radius: 16px;
   background: #ffffff;
   box-shadow: 0 3px 12px rgba(36, 77, 60, 0.06);
 }
 
+.destacado-contenedor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  width: 100%;
+}
+
 .foto-destacado {
+  --size: 88px;
+  --border-radius: 12px;
   width: 90px;
   height: 88px;
   min-width: 90px;
+  flex-shrink: 0;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -173,14 +182,18 @@ ion-title {
   object-fit: cover;
 }
 
-.destacado-card ion-card-content {
-  padding: 4px 0 4px 12px;
+.info-destacado {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0;
 }
 
 .categoria-destacada {
   color: #d47b58;
   font-size: 10px;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   margin: 0 0 4px;
 }
 
@@ -189,25 +202,43 @@ ion-title {
   font-size: 15px;
   font-weight: 800;
   margin: 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.direccion-destacada {
+.direccion-destacada,
+.telefono-destacado {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   color: #75847a;
-  font-size: 10px;
+  font-size: 11px;
   margin: 0 0 4px;
+}
+
+.telefono-destacado {
+  margin: 0;
 }
 
 .direccion-destacada ion-icon,
 .telefono-destacado ion-icon {
-  vertical-align: middle;
   color: #78927d;
-  margin-right: 3px;
+  font-size: 13px;
+  flex-shrink: 0;
 }
 
-.telefono-destacado {
-  color: #75847a;
-  font-size: 10px;
-  margin: 0;
+.direccion-destacada span,
+.telefono-destacado span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flecha-destacado {
+  color: #78927d;
+  font-size: 18px;
+  flex-shrink: 0;
 }
 
 .boton-ver-todos {
