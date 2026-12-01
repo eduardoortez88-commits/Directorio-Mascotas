@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AlertController, LoadingController, ToastController } from '@ionic/angular/lazy';
 import { ChangeDetectorRef } from '@angular/core';
 
@@ -16,6 +16,10 @@ import { Servicios } from '../../services/servicios';
   standalone: false,
 })
 export class RegistrarServiciosPage implements OnInit {
+
+  esEdicion = false;
+  private idServicioEditado: number | null = null;
+  private fechaRegistro = '';
 
   // Variables del Formulario
   nombre: string = '';
@@ -37,6 +41,7 @@ export class RegistrarServiciosPage implements OnInit {
 
   constructor(
     private router: Router,
+    private route: ActivatedRoute,
     private serviciosService: Servicios,
     private alertController: AlertController,
     private toastController: ToastController,
@@ -47,9 +52,50 @@ export class RegistrarServiciosPage implements OnInit {
   ngOnInit() {
   }
 
-  // Cada vez que entramos a la pagina el formulario inicia limpio
+  // Cuando se abre desde Detalles, se carga el establecimiento indicado.
+  // En el acceso normal de registro el formulario inicia limpio.
   ionViewWillEnter() {
+    const idParam = this.route.snapshot.queryParamMap.get('id');
+    const id = idParam ? Number(idParam) : NaN;
+
+    if (this.router.url.startsWith('/editar')) {
+      if (!idParam || Number.isNaN(id)) {
+        this.router.navigate(['/servicios']);
+        return;
+      }
+
+      const servicio = this.serviciosService.obtenerServicioPorId(id);
+      if (servicio) {
+        this.cargarServicioParaEditar(servicio);
+        return;
+      }
+
+      this.router.navigate(['/servicios']);
+      return;
+    }
+
+    this.esEdicion = false;
+    this.idServicioEditado = null;
+    this.fechaRegistro = '';
     this.limpiarFormulario();
+  }
+
+  private cargarServicioParaEditar(servicio: Servicio) {
+    this.esEdicion = true;
+    this.idServicioEditado = servicio.id;
+    this.fechaRegistro = servicio.fecha;
+    this.nombre = servicio.nombre;
+    this.categoria = servicio.categoria;
+    this.descripcion = servicio.descripcion;
+    this.direccion = servicio.direccion;
+    this.telefono = servicio.telefono;
+    this.horario = servicio.horario;
+    this.recomendado = servicio.recomendado;
+    this.latitud = servicio.latitud;
+    this.longitud = servicio.longitud;
+    this.precision = servicio.precision;
+    this.fotografias = [...(servicio.fotografias ?? [servicio.foto])];
+    this.changeDetectorRef.markForCheck();
   }
 
   // Obtener Ubicacion
@@ -175,7 +221,7 @@ export class RegistrarServiciosPage implements OnInit {
     }
 
     const servicio: Servicio = {
-      id: Date.now(),
+      id: this.idServicioEditado ?? Date.now(),
       nombre: this.nombre.trim(),
       categoria: this.categoria,
       descripcion: this.descripcion.trim(),
@@ -188,11 +234,15 @@ export class RegistrarServiciosPage implements OnInit {
       foto: this.fotografias[0],
       fotografias: this.fotografias,
       recomendado: this.recomendado,
-      fecha: new Date().toISOString()
+      fecha: this.fechaRegistro || new Date().toISOString()
     };
 
     try {
-      this.serviciosService.guardarServicio(servicio);
+      if (this.esEdicion) {
+        this.serviciosService.actualizarServicio(servicio);
+      } else {
+        this.serviciosService.guardarServicio(servicio);
+      }
     } catch (error) {
       // Normalmente ocurre si se llena el almacenamiento local
       console.error(error);
@@ -200,9 +250,13 @@ export class RegistrarServiciosPage implements OnInit {
       return;
     }
 
-    await this.mostrarToast('Establecimiento registrado correctamente.', 'success');
-    this.limpiarFormulario();
-    this.router.navigate(['/servicios']);
+    const mensaje = this.esEdicion
+      ? 'Establecimiento actualizado correctamente.'
+      : 'Establecimiento registrado correctamente.';
+    await this.mostrarToast(mensaje, 'success');
+    this.router.navigate(this.esEdicion ? ['/detalles'] : ['/servicios'], {
+      queryParams: this.esEdicion ? { id: servicio.id } : undefined
+    });
   }
 
   // Variables auxiliares para armar el horario fácilmente

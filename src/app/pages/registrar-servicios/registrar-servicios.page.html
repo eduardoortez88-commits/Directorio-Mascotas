@@ -3,15 +3,15 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Registrar un servicio</ion-title>
+    <ion-title>{{ esEdicion ? 'Editar establecimiento' : 'Registrar un servicio' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="registro-content">
   <section class="registro-intro">
-    <p class="registro-eyebrow">COMPARTE TU SERVICIO</p>
-    <h1>Ayúdanos a cuidar<br><span>de sus patitas.</span></h1>
-    <p>Completa los datos para presentar tu negocio o servicio para mascotas.</p>
+    <p class="registro-eyebrow">{{ esEdicion ? 'ACTUALIZA TU SERVICIO' : 'COMPARTE TU SERVICIO' }}</p>
+    <h1>{{ esEdicion ? 'Edita los datos de' : 'Ayúdanos a cuidar' }}<br><span>{{ esEdicion ? 'tu establecimiento.' : 'de sus patitas.' }}</span></h1>
+    <p>{{ esEdicion ? 'Modifica la información necesaria y guarda los cambios.' : 'Completa los datos para presentar tu negocio o servicio para mascotas.' }}</p>
   </section>
 
   <section class="formulario-seccion">
@@ -232,10 +232,10 @@
     <!-- ================================= -->
     <ion-button expand="block" class="boton-registrar" (click)="guardarServicio()">
       <ion-icon slot="start" name="paw-outline"></ion-icon>
-      Registrar servicio
+      {{ esEdicion ? 'Guardar cambios' : 'Registrar servicio' }}
     </ion-button>
 
-    <ion-button expand="block" fill="clear" color="medium" class="boton-limpiar" (click)="limpiarFormulario()">
+    <ion-button *ngIf="!esEdicion" expand="block" fill="clear" color="medium" class="boton-limpiar" (click)="limpiarFormulario()">
       <ion-icon slot="start" name="refresh-outline"></ion-icon>
       Limpiar
     </ion-button>
