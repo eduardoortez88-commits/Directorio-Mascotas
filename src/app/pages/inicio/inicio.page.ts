@@ -14,9 +14,15 @@ export class InicioPage implements OnInit {
 
   constructor(private serviciosService: ServiciosService) { }
 
-  ngOnInit() { }
+  ngOnInit() { 
+    this.cargarDestacados();
+  }
 
   ionViewWillEnter() {
+    this.cargarDestacados();
+  }
+
+  cargarDestacados() {
     this.destacados = this.serviciosService.obtenerServicios()
       .filter((servicio: Servicio) => servicio.recomendado)
       .slice(0, 2);
