@@ -221,12 +221,22 @@
 
     <ion-button
       expand="block"
-      fill="outline" 
+      fill="outline"
       class="boton-ubicacion"
       [disabled]="fotografias.length >= maxFotos"
       (click)="tomarFoto()">
       <ion-icon slot="start" name="camera-outline"></ion-icon>
       Tomar fotografía
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      class="boton-ubicacion"
+      [disabled]="fotografias.length >= maxFotos"
+      (click)="elegirDeGaleria()">
+      <ion-icon slot="start" name="images-outline"></ion-icon>
+      Elegir de la galería
     </ion-button>
 
     <!-- ================================= -->

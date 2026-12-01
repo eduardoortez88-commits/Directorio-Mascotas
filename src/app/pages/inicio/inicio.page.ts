@@ -25,6 +25,6 @@ export class InicioPage implements OnInit {
   cargarDestacados() {
     this.destacados = this.serviciosService.obtenerServicios()
       .filter((servicio: Servicio) => servicio.recomendado)
-      .slice(0, 5);
+      .slice(0, 2);
   }
 }

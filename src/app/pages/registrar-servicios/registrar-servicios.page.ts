@@ -155,6 +155,16 @@ export class RegistrarServiciosPage implements OnInit {
 
   // Tomar Fotografia
   async tomarFoto() {
+    await this.agregarFoto(CameraSource.Camera);
+  }
+
+  // Elegir una fotografía existente de la galería
+  async elegirDeGaleria() {
+    await this.agregarFoto(CameraSource.Photos);
+  }
+
+  // Lógica común para cámara y galería
+  private async agregarFoto(origen: CameraSource) {
     if (this.fotografias.length >= this.maxFotos) {
       await this.mostrarToast('Solo puedes agregar hasta ' + this.maxFotos + ' fotografías.', 'warning');
       return;
@@ -168,19 +178,32 @@ export class RegistrarServiciosPage implements OnInit {
         correctOrientation: true,
         saveToGallery: false,
         resultType: CameraResultType.DataUrl,
-        source: CameraSource.Camera
+        source: origen
       });
 
-      // Con DataUrl la imagen ya viene lista para guardarse y mostrarse
       if (imagen.dataUrl) {
         this.fotografias = [...this.fotografias, imagen.dataUrl];
         this.changeDetectorRef.markForCheck();
-        await this.mostrarToast('Fotografía tomada correctamente.', 'success');
+        await this.mostrarToast(
+          origen === CameraSource.Camera ? 'Fotografía tomada correctamente.' : 'Fotografía agregada desde la galería.',
+          'success'
+        );
       }
 
-    } catch (error) {
+      this.changeDetectorRef.markForCheck();
+
+    } catch (error: any) {
       console.error(error);
-      await this.mostrarToast('No se tomó la fotografía.', 'warning');
+      const mensaje = String(error?.message ?? error).toLowerCase();
+
+      if (mensaje.includes('cancel')) {
+        // El usuario cerró la cámara/galería: no es un error
+        await this.mostrarToast('No se seleccionó ninguna fotografía.', 'medium');
+      } else if (mensaje.includes('permission') || mensaje.includes('denied')) {
+        await this.mostrarAlerta('Permiso requerido', 'Debes permitir el acceso a la cámara o a las fotos para agregar imágenes. Puedes activarlo en los ajustes del dispositivo.');
+      } else {
+        await this.mostrarAlerta('No se pudo obtener la fotografía', 'Ocurrió un problema al acceder a la cámara o a la galería. Inténtalo de nuevo.');
+      }
     }
   }
 

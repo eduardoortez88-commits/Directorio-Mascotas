@@ -51,6 +51,31 @@ export class ServiciosService {
     localStorage.removeItem(this.clave);
   } 
 
+  // Vibración suave: tomar foto, elegir de galería, abrir cosas
+  async toque(): Promise<void> {
+    try { await Haptics.impact({ style: ImpactStyle.Light }); } catch { /* sin vibrador o navegador */ }
+  }
+
+  // Vibración media: quitar foto, acciones destructivas
+  async medio(): Promise<void> {
+    try { await Haptics.impact({ style: ImpactStyle.Medium }); } catch { }
+  }
+
+  // Éxito: guardar, obtener GPS
+  async exito(): Promise<void> {
+    try { await Haptics.notification({ type: NotificationType.Success }); } catch { }
+  }
+
+  // Advertencia: validación fallida, límite de fotos
+  async advertencia(): Promise<void> {
+    try { await Haptics.notification({ type: NotificationType.Warning }); } catch { }
+  }
+
+  // Error: fallo de GPS, permisos denegados
+  async error(): Promise<void> {
+    try { await Haptics.notification({ type: NotificationType.Error }); } catch { }
+  }
+
 }
 
 export { ServiciosService as Servicios };
