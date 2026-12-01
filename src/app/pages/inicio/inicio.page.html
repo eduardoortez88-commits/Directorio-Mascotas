@@ -31,7 +31,7 @@
     </div>
   </div>
 
-  <div class="categorias-grid"><ion-card class="categoria-card" routerLink="/servicios">
+  <div class="categorias-grid"><ion-card class="categoria-card" [routerLink]="['/servicios']" [queryParams]="{ categoria: 'Veterinaria' }">
       <ion-card-content>
         <ion-icon name="medkit-outline" class="icono-categoria"></ion-icon>
         <h3>Veterinarias</h3>
@@ -39,7 +39,7 @@
       </ion-card-content>
     </ion-card>
 
-    <ion-card class="categoria-card" routerLink="/servicios">
+    <ion-card class="categoria-card" [routerLink]="['/servicios']" [queryParams]="{ categoria: 'Estética y peluquería' }">
       <ion-card-content>
         <ion-icon name="cut-outline" class="icono-categoria"></ion-icon>
         <h3>Estética</h3>
@@ -47,7 +47,7 @@
       </ion-card-content>
     </ion-card>
 
-    <ion-card class="categoria-card" routerLink="/servicios">
+    <ion-card class="categoria-card" [routerLink]="['/servicios']" [queryParams]="{ categoria: 'Tienda de mascotas' }">
       <ion-card-content>
         <ion-icon name="storefront-outline" class="icono-categoria"></ion-icon>
         <h3>Tiendas</h3>
