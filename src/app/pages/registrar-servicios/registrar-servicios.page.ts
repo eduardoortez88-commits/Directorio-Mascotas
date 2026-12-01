@@ -200,6 +200,11 @@ export class RegistrarServiciosPage implements OnInit {
     }
   }
 
+  // Verifica que el texto contenga al menos una letra (no solo números o símbolos)
+  private contieneLetras(texto: string): boolean {
+    return /[\p{L}]/u.test(texto.trim());
+  }
+
   // Convierte "HH:MM" a minutos desde medianoche para comparar horas fácil
   private horaAMinutos(hora24: string): number {
     if (!hora24 || !hora24.includes(':')) return NaN;
@@ -264,14 +269,26 @@ export class RegistrarServiciosPage implements OnInit {
     if (this.nombre.trim() === '') {
       return 'Ingresa el nombre del establecimiento.';
     }
+    if (!this.contieneLetras(this.nombre)) {
+      return 'El nombre del establecimiento no puede contener solo números.';
+    }
+
     if (this.categoria === '') {
       return 'Selecciona la categoría del negocio.';
     }
+
     if (this.descripcion.trim() === '') {
       return 'Describe los servicios que ofreces.';
     }
+    if (!this.contieneLetras(this.descripcion)) {
+      return 'La descripción no puede contener solo números.';
+    }
+
     if (this.direccion.trim() === '') {
       return 'Ingresa la dirección del establecimiento.';
+    }
+    if (!this.contieneLetras(this.direccion)) {
+      return 'La dirección no puede contener solo números.';
     }
 
     // Validación estricta de teléfono (8 dígitos reales de Honduras)
@@ -290,6 +307,9 @@ export class RegistrarServiciosPage implements OnInit {
     if (this.diasHorario === 'Personalizado') {
       if (this.horarioPersonalizado.trim() === '') {
         return 'Escribe el horario personalizado de atención.';
+      }
+      if (!this.contieneLetras(this.horarioPersonalizado)) {
+        return 'El horario personalizado no puede contener solo números.';
       }
     } else if (this.diasHorario !== '24 horas') {
       if (!this.horaApertura || !this.horaCierre) {
