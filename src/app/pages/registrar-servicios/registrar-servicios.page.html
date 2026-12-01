@@ -83,13 +83,15 @@
       placeholder="Colonia, barrio o referencia">
     </ion-input>
 
-    <ion-input
+   <ion-input
       class="campo-formulario"
       label="Número de teléfono"
       labelPlacement="stacked"
       fill="outline"
       type="tel"
+      maxlength="9"
       [(ngModel)]="telefono"
+      (ionInput)="formatearTelefono()"
       placeholder="Ej. 9999-9999">
     </ion-input>
 
