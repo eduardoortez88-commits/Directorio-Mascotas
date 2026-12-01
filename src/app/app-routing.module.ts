@@ -33,7 +33,10 @@ const routes: Routes = [
   },
   {
     path: 'editar',
-    loadChildren: () => import('./pages/editar/editar.module').then( m => m.EditarPageModule)
+    // Esta ruta solo se abre desde el botón "Editar" de la vista de detalle.
+    // Reutiliza el formulario de registro para conservar el mismo comportamiento
+    // de cámara, ubicación y validaciones.
+    loadChildren: () => import('./pages/registrar-servicios/registrar-servicios.module').then( m => m.RegistrarServiciosPageModule)
   },
   {
     path: 'detalles',
