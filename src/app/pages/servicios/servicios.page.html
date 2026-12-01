@@ -28,8 +28,8 @@
     </ion-searchbar>
     <div class="results-heading">
       <div>
-        <p class="eyebrow">EXPLORA CERCA DE TI</p>
-        <h2>Servicios disponibles</h2>
+        <p class="eyebrow">{{ categoriaSeleccionada ? 'CATEGORÍA SELECCIONADA' : 'EXPLORA CERCA DE TI' }}</p>
+        <h2>{{ categoriaSeleccionada ? categoriaSeleccionada : 'Servicios disponibles' }}</h2>
       </div>
       <span class="result-count">{{ serviciosFiltrados.length }} lugares</span>
     </div>

@@ -19,22 +19,80 @@
 
           <ion-list class="lista-navegacion">
             @for (p of appPages; track p.url) {
-              <ion-menu-toggle auto-hide="false">
-                <ion-item
-                  [routerLink]="['/' + p.url]"
-                  routerDirection="root"
-                  lines="none"
-                  detail="false"
-                  routerLinkActive="selected"
-                  [routerLinkActiveOptions]="{ exact: true }"
-                  class="elemento-menu">
-                  <div class="icono-menu" slot="start">
-                    <ion-icon [name]="p.icon"></ion-icon>
+              @if (p.url === 'servicios') {
+                <div class="grupo-servicios">
+                  <div class="fila-servicios" [class.selected]="esServiciosSinCategoria()">
+                    <ion-menu-toggle auto-hide="false" class="toggle-servicios">
+                      <ion-item
+                        [routerLink]="['/servicios']"
+                        routerDirection="root"
+                        lines="none"
+                        detail="false"
+                        routerLinkActive="selected"
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        class="elemento-menu elemento-servicios">
+                        <div class="icono-menu" slot="start">
+                          <ion-icon [name]="p.icon"></ion-icon>
+                        </div>
+                        <ion-label>{{ p.title }}</ion-label>
+                      </ion-item>
+                    </ion-menu-toggle>
+
+                    <button
+                      type="button"
+                      class="boton-desplegar"
+                      (click)="toggleServicios($event)"
+                      [attr.aria-expanded]="serviciosDesplegado"
+                      aria-label="Desplegar categorías de servicios">
+                      <ion-icon
+                        name="chevron-down-outline"
+                        class="flecha-desplegable"
+                        [class.rotada]="serviciosDesplegado">
+                      </ion-icon>
+                    </button>
                   </div>
-                  <ion-label>{{ p.title }}</ion-label>
-                  <ion-icon name="chevron-forward-outline" slot="end" class="flecha-menu"></ion-icon>
-                </ion-item>
-              </ion-menu-toggle>
+
+                  <div class="submenu-categorias" [class.abierto]="serviciosDesplegado">
+                    <div class="submenu-interior">
+                      @for (cat of categoriasServicios; track cat.valor) {
+                        <ion-menu-toggle auto-hide="false">
+                          <ion-item
+                            [routerLink]="['/servicios']"
+                            [queryParams]="{ categoria: cat.valor }"
+                            routerDirection="root"
+                            lines="none"
+                            detail="false"
+                            routerLinkActive="selected"
+                            [routerLinkActiveOptions]="{ exact: true }"
+                            class="elemento-menu elemento-submenu">
+                            <div class="icono-menu" slot="start">
+                              <ion-icon [name]="cat.icon"></ion-icon>
+                            </div>
+                            <ion-label>{{ cat.nombre }}</ion-label>
+                          </ion-item>
+                        </ion-menu-toggle>
+                      }
+                    </div>
+                  </div>
+                </div>
+              } @else {
+                <ion-menu-toggle auto-hide="false">
+                  <ion-item
+                    [routerLink]="['/' + p.url]"
+                    routerDirection="root"
+                    lines="none"
+                    detail="false"
+                    routerLinkActive="selected"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    class="elemento-menu">
+                    <div class="icono-menu" slot="start">
+                      <ion-icon [name]="p.icon"></ion-icon>
+                    </div>
+                    <ion-label>{{ p.title }}</ion-label>
+                    <ion-icon name="chevron-forward-outline" slot="end" class="flecha-menu"></ion-icon>
+                  </ion-item>
+                </ion-menu-toggle>
+              }
             }
           </ion-list>
 

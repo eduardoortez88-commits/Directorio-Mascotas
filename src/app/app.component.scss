@@ -144,6 +144,102 @@ ion-menu.menu-mascotas {
   opacity: 1;
 }
 
+.fila-servicios {
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+  border-radius: 14px;
+  transition: background .2s ease;
+}
+
+.fila-servicios:hover {
+  background: #f0f1e9;
+}
+
+.fila-servicios.selected {
+  background: #e8eee7;
+}
+
+.toggle-servicios {
+  flex: 1;
+  min-width: 0;
+}
+
+.lista-navegacion ion-item.elemento-servicios {
+  margin: 0;
+  --background: transparent;
+  --background-hover: transparent;
+  --background-activated: transparent;
+  --padding-end: 4px;
+}
+
+.boton-desplegar {
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #7c8d81;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.boton-desplegar:hover {
+  background: rgba(36, 77, 60, 0.08);
+  color: var(--verde);
+}
+
+.fila-servicios.selected .boton-desplegar {
+  color: var(--verde);
+}
+
+.flecha-desplegable {
+  font-size: 16px;
+  transition: transform .24s ease;
+}
+
+.flecha-desplegable.rotada {
+  transform: rotate(180deg);
+}
+
+.submenu-categorias {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .24s ease, opacity .2s ease;
+}
+
+.submenu-categorias.abierto {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.submenu-interior {
+  overflow: hidden;
+  padding-left: 20px;
+}
+
+.lista-navegacion ion-item.elemento-submenu {
+  --min-height: 42px;
+  margin: 2px 0;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.elemento-submenu .icono-menu {
+  width: 28px;
+  height: 28px;
+  margin-right: 11px;
+  border-radius: 9px;
+}
+
+.elemento-submenu .icono-menu ion-icon {
+  font-size: 15px;
+}
+
 .menu-pie {
   display: flex;
   align-items: center;
